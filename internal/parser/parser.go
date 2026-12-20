@@ -214,7 +214,7 @@ func parseURI(source, line string) (model.Node, error) {
 	copyQuery(raw, u)
 
 	switch typeName {
-	case "trojan", "hysteria", "hysteria2", "hy2":
+	case "trojan", "hysteria", "hysteria2", "hy2", "anytls":
 		setSingleUserField(raw, u, "password")
 		if typeName == "hy2" {
 			typeName = "hysteria2"

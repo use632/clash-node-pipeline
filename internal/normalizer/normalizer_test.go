@@ -8,8 +8,8 @@ import (
 
 func TestNormalizeDuplicateNames(t *testing.T) {
 	nodes := []model.Node{
-		{Name: "Same", Type: "ss", Server: "a.example", Port: 1, Raw: map[string]any{}},
-		{Name: "Same", Type: "ss", Server: "b.example", Port: 2, Raw: map[string]any{}},
+		{Name: "Same", Type: "ss", Server: "a.example", Port: 1, Raw: map[string]any{"cipher": "aes-128-gcm", "password": "p"}},
+		{Name: "Same", Type: "ss", Server: "b.example", Port: 2, Raw: map[string]any{"cipher": "aes-128-gcm", "password": "p"}},
 	}
 	out, issues := Normalize(nodes)
 	if len(issues) != 0 {

@@ -72,6 +72,19 @@ func TestParseHTTPUserPassword(t *testing.T) {
 	}
 }
 
+func TestParseAnyTLSPassword(t *testing.T) {
+	node, err := parseURI("test", "anytls://secret@example.com:443#AnyTLS")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if node.Type != "anytls" || node.Raw["password"] != "secret" {
+		t.Fatalf("anytls password not mapped: %#v", node.Raw)
+	}
+	if _, ok := node.Raw["username"]; ok {
+		t.Fatalf("anytls URI must not create username: %#v", node.Raw)
+	}
+}
+
 func TestParseVlessUUID(t *testing.T) {
 	node, err := parseURI("test", "vless://uuid-value@example.com:443?security=tls&sni=sni.example#VLESS")
 	if err != nil {
